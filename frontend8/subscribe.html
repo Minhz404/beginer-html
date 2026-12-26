@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .simple-link-box {
+            display: inline-block;
+            padding: 10px 30px;
+            background-color: #ffffff;
+            color: #333333;
+            margin-bottom: 5px;
+            text-decoration: none;
+            border: 2px solid #51afe2;
+            border-radius: 10px;
+            font-family: sans-serif;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .simple-link-box:hover {
+            background-color: #0c2d86;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="simple-link-box" target="_blank">Submit</a> |
+    <a href="join.html" class="simple-link-box" target="_blank">Join the Waiting List</a> |
+    <a href="requester.html" class="simple-link-box" target="_blank">Request Information</a> |
+    <a href="subscribe.html" class="simple-link-box" target="_blank">Subsrcibe</a>
+    <form>
+        <table>
+            <tr>
+                <td>
+                    <label for="name">Full Name</label><br>
+                    <input type="name" placeholder="Enter your name (opional)">
+                </td>
+                <td>
+                    <label for="email">Email Address</label><br>
+                    <input type="email" placeholder="Enter your email address">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="company">Company Name</label><br>
+                    <input type="company" placeholder="Enter your company (opional)">
+                </td>
+                <td>
+                    <label for="job">Job Title</label><br>
+                    <input type="job" placeholder="Enter your job title (opional)">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <label for="Topcis">Topics of Interest</label><br>
+                    <input type="checkbox">Product Updates <br>
+                    <input type="checkbox">Blog Posts <br>
+                    <input type="checkbox">Promotions <br>
+                    <input type="checkbox">Events
+                </td>
+                <td>
+                    <label for="preferred">Preferred Email Frequency</label>
+                    <input type="weekly" value="weekly" placeholder="Weekly">
+                </td>
+            </tr>
+        </table>
+        <label for="hear-about-us">How Did You Hear About Us?</label> <br>
+        <input type="text" style="width: 100%;" placeholder="Let us know how you found us (optional)">
+    </form>
+    <a href="../dev.html" class="simple-link-box" target="_blank" lass="simple-link-box" target="_blank">Back to Home<span>⬆</span></a>
+</body>
+</html>

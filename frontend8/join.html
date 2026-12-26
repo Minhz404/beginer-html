@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join</title>
+    <style>
+        .simple-link-box {
+            display: inline-block;
+            padding: 10px 30px;
+            background-color: #ffffff;
+            color: #333333;
+            margin-bottom: 5px;
+            text-decoration: none;
+            border: 2px solid #51afe2;
+            border-radius: 10px;
+            font-family: sans-serif;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .simple-link-box:hover {
+            background-color: #0c2d86;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="simple-link-box" target="_blank">Submit</a> |
+    <a href="join.html" class="simple-link-box" target="_blank">Join the Waiting List</a> |
+    <a href="requester.html" class="simple-link-box" target="_blank">Request Information</a> |
+    <a href="subscribe.html" class="simple-link-box" target="_blank">Subsrcibe</a>
+    <form>
+        <label>Join the Waiting List</label>
+        <br>
+        <table>
+            <tr>
+                <td>
+                    <label>Full Name</label><br>
+                    <input type="name" placeholder="Enter your name">
+                </td>
+                <td>
+                    <label>Email Address</label><br>
+                    <input type="email" placeholder="Enter your email address">
+                </td>
+            </tr>
+            <br>
+            <tr>
+                <td>
+                    <label>Phone Number</label><br>
+                    <input type="number" placeholder="Enter your phone number (optional)">
+                </td>
+                <td>
+                    <label>Product/Service of Interest</label><br>
+                    <input type="product" placeholder="Enter your product or service name">
+                </td>
+            </tr>
+        </table>
+        <br>
+        <div>
+            <label>Why Are You Interested?</label><br>
+            <input type="interested" size="100%" placeholder="Tell us why you're interested (optional)">
+        </div>
+        <br>
+        <div>
+            <label>How Did You Hear About Us?</label><br>
+            <input type="Optional" size="100%" placeholder="Optional">
+        </div>
+        <br>
+        <div>
+            <input type="checkbox">
+            <label>
+                Consent to Receive Updates <br>
+                <small>Notify me when spots become available.</small>
+            </label>
+        </div>
+        <br>
+        <div>
+            <input type="checkbox">
+            <label>
+                Agree to Terms & Privacy Policy <br>
+                <small>I agree to the Terms & Privacy Policy.</small>
+            </label>
+        </div>
+        <br>
+        <div align="right">
+            <button type="submit">Join Wait list</button>
+        </div>
+    </form>
+    <a href="../dev.html" class="simple-link-box" target="_blank" lass="simple-link-box" target="_blank">Back to Home <span>⬆</span></a>
+</body>
+</html>

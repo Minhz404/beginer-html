@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBU Campus</title>
+    <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #f0f3f8;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .top-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px; 
+    }
+
+    .top-links a {
+      text-decoration: none;
+      color: #0b2545;
+      background-color: #ffffff;
+      padding: 8px 22px;
+      border: 2px solid #0b2545;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 15px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .top-links a:hover {
+      background-color: #0b2545;
+      color: #ffffff;
+    }
+
+    .map-box {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .map-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+    </style>
+
+</head>
+<body>
+    <div class="container">
+        <div class="top-links">
+            <a href="../dev.html">ត្រឡប់ទៅខាងលើ <span>⬆</span></a>
+            <a href="index.html">BBU Campus</a>
+            <a href="supercar/index.html">Super Car</a>
+        </div>
+        <div>
+            <img class="map-container" class="map-image"
+                src="image/bbucampus.jpg" 
+                alt="BBU Campus"
+                usemap="#BBU">
+        </div>
+    </div>
+
+    <map name="BBU">
+        <area 
+            shape="poly" 
+            coords="199,98,210,111,218,112,218,129,231,122,241,134,240,157,236,164,238,177,237,192,207,188,192,192,171,188,162,190,162,179,130,177,125,171,148,168,157,168,149,158,166,149,173,133,187,123,184,112,188,104" 
+            href="bmc.html" 
+            alt="Banteay Meanchey">
+        <area 
+            shape="poly"
+            coords="238,193,237,181,237,164,241,140,265,128,283,110,306,107,314,120,345,102,353,107,345,124,340,143,345,163,344,171,370,178,360,195,360,206,349,217,345,233,324,258,303,216" 
+            href="sr.html" 
+            alt="Siem Reap">
+        <area 
+            shape="poly"
+            coords="127,179,161,181,161,190,191,192,207,187,260,202,272,234,263,248,260,275,257,282,246,284,221,282,195,291,171,297,146,269,165,261,169,237,161,219,149,223,148,232,139,232,129,213" 
+            href="btb.html" 
+            alt="Battambang">
+        <area 
+            shape="poly"
+            coords="397,407,382,404,382,390,390,373,402,387,403,398" 
+            href="pp.html" 
+            alt="Phnom Penh">
+        <area 
+            shape="poly"
+            coords="587,83,590,109,593,116,574,125,577,145,569,153,556,190,569,198,601,217,623,214,627,195,638,198,643,193,657,200,667,193,680,202,685,183,667,145,661,126,650,110,658,95,663,78,673,49,661,63,650,56,628,79,619,72,608,91" 
+            href="rtk.html" 
+            alt="Ratanakiri">
+        <area 
+            shape="poly"
+            coords="295,489,280,501,273,508,250,507,253,500,244,491,252,481,267,476,291,457,288,470" 
+            href="shv.html" 
+            alt="Preah Sihanouk">
+        <area 
+            shape="poly"
+            coords="587,81,593,112,574,123,579,146,566,157,566,171,554,187,520,199,497,222,464,209,460,142,501,130,520,130,525,114,509,87,533,85,537,70,550,75,562,60,573,70" 
+            href="stg.html" 
+            alt="Stung Treng">
+        <area 
+            shape="poly"
+            coords="491,386,479,371,450,368,450,361,440,358,420,371,410,369,411,362,401,358,396,363,385,355,392,332,393,315,401,315,424,319,420,302,437,298,443,301,449,288,462,289,482,287,490,298,493,314,495,319,509,319,528,335,555,345,561,355,559,375,547,378,517,367,509,381,498,377" 
+            href="tkm.html" 
+            alt="Tboung Khmum">
+        <area 
+            shape="poly"
+            coords="344,436,372,445,375,412,384,404,399,416,403,434,407,453,414,477,393,503,376,501,371,485,375,476,371,461,353,462,353,447,342,445" 
+            href="tko.html" 
+            alt="Takeo">  
+    </map>
+</body>
+</html>

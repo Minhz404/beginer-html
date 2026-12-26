@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table</title>
+    <style>
+        .simple-link-box {
+            display: inline-block;
+            padding: 10px 30px;
+            background-color: #ffffff;
+            color: #333333;
+            margin-bottom: 5px;
+            text-decoration: none;
+            border: 2px solid #51afe2;
+            border-radius: 10px;
+            font-family: sans-serif;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .simple-link-box:hover {
+            background-color: #0c2d86;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <a href="health.html" class="simple-link-box"> Health Chart</a> |
+    <a href="table.html" class="simple-link-box"> Create Table</a> |
+    <a href="schedule.html" class="simple-link-box"> Schedule BBU</a>
+    <br>
+    
+    <h1>3. To create an html as "table.html".</h1>
+    <table border="1" cellspacing="2" cellpadding="5">
+        <thead>
+            <tr>
+                <th rowspan="3">Day</th>
+                <th colspan="3">Seminar</th>
+            </tr>
+            <tr>
+                <th colspan="2">Schedule</th>
+                <th rowspan="2">Topic</th>
+            </tr>
+            <tr>
+                <th>Begin</th>
+                <th>End</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td rowspan="2">Monday</td>
+                <td rowspan="2" bgcolor="#ffffcc">8:00 a.m.</td>
+                <td rowspan="2" bgcolor="#ccccff">5:00 p.m.</td>
+                <td>Introduction to XML</td>
+            </tr>
+            <tr>
+                <td>Validity: DTD and Relax NsG</td>
+            </tr>
+            <tr>
+                <td rowspan="3">Tuesday</td>
+                <td bgcolor="#ffffcc">8:00 a.m.</td>
+                <td bgcolor="#ffffcc">11:00 a.m.</td>
+                <td rowspan="1">XPath</td>
+            </tr>
+            <tr>
+                <td bgcolor="#ffffcc">11:00 a.m.</td>
+                <td bgcolor="#d9f2d9">2:00 p.m.</td>
+                <td></td>
+            </tr>
+                <td bgcolor="#d9f2d9">2:00 p.m.</td>
+                <td bgcolor="#ccccff">5:00 p.m.</td>
+                <td rowspan="1">XSL Transformations</td>
+            <tr>
+                <td>Wednesday</td>
+                <td bgcolor="#ffffcc">8:00 a.m.</td>
+                <td bgcolor="#d9f2d9">12:00 p.m.</td>
+                <td>XSL formatting Objects</td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <a href="../dev.html" class="simple-link-box">Back to Home <span>⬆</span></a>
+
+</body>
+</html>

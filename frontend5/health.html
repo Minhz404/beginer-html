@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Chart</title>
+    <style>
+        .simple-link-box {
+            display: inline-block;
+            padding: 10px 30px;
+            background-color: #ffffff;
+            color: #333333;
+            margin-bottom: 5px;
+            text-decoration: none;
+            border: 2px solid #51afe2;
+            border-radius: 10px;
+            font-family: sans-serif;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .simple-link-box:hover {
+            background-color: #0c2d86;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <a href="health.html" class="simple-link-box"> Health Chart</a> |
+    <a href="table.html" class="simple-link-box"> Create Table</a> |
+    <a href="schedule.html" class="simple-link-box"> Schedule BBU</a>
+    <br>
+
+    <h1 align="center">Health Chart</h1>
+    <table align="center" border="1" cellspacing="0" cellpadding="10">
+        <thead align="center">
+            <tr>
+                <td rowspan="2">State of Health</td>
+                <td colspan="2">Fasting Value</td>
+                <td>After Eating</td>
+            </tr>
+            <tr>
+                <td>Minimum</td>
+                <td>Maximum</td>
+                <td>2 hours after eating</td>
+            </tr>
+        </thead>
+
+        <tbody align="center">
+            <tr>
+                <td>Healthy</td>
+                <td>70</td>
+                <td>100</td>
+                <td>Less than 140</td>
+            </tr>
+            <tr>
+                <td>Pre-Diabetes</td>
+                <td>101</td>
+                <td>126</td>
+                <td>140 to 200</td>
+            </tr>
+            <tr>
+                <td>Diabetes</td>
+                <td>More than 126</td>
+                <td>N/A</td>
+                <td>More than 200</td>
+            </tr>
+        </tbody>
+    </table>
+    <a href="../dev.html" class="simple-link-box">Back to Home <span>⬆</span></a>
+
+</body>
+</html>

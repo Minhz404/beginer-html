@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="km" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIET SIMINH - Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0b0f19',
+                        surface: '#131926',
+                        borderSubtle: '#1e293b',
+                        indigoAccent: '#4f46e5',
+                        emeraldAccent: '#10b981',
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Kantumruy Pro"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans & Kantumruy Pro -->
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigoAccent selection:text-white">
+
+    <!-- STICKY COMPACT NAVBAR -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-navy/85 border-b border-slate-200 dark:border-borderSubtle">
+        <div class="max-w-[960px] mx-auto px-4 h-16 flex items-center justify-between gap-2">
+            
+            <!-- Left: Avatar + Name + Online Status -->
+            <a href="#profile" class="flex items-center gap-2.5 shrink-0">
+                <div class="relative">
+                    <img src="Minh.jpg" alt="SIET SIMINH" class="w-9 h-9 rounded-full object-cover border border-indigo-500/40">
+                    <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emeraldAccent border-2 border-white dark:border-navy rounded-full"></span>
+                </div>
+                <div class="leading-tight">
+                    <div class="font-bold text-sm tracking-tight text-slate-900 dark:text-white">SIET SIMINH</div>
+                    <div class="text-[11px] font-medium text-emerald-600 dark:text-emeraldAccent flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent inline-block"></span> Online
+                    </div>
+                </div>
+            </a>
+
+            <!-- Center: Smooth Scroll Links -->
+            <nav class="hidden sm:flex items-center gap-5 text-xs font-medium text-slate-600 dark:text-slate-300">
+                <a href="#profile" class="hover:text-indigoAccent dark:hover:text-white transition">ប្រវត្តិរូប</a>
+                <a href="#projects" class="hover:text-indigoAccent dark:hover:text-white transition">ស្នាដៃ</a>
+                <a href="#lessons" class="hover:text-indigoAccent dark:hover:text-white transition">មេរៀន</a>
+                <a href="#contact" class="hover:text-indigoAccent dark:hover:text-white transition">ទំនាក់ទំនង</a>
+            </nav>
+
+            <!-- Right: Donate Button & Theme Toggle -->
+            <div class="flex items-center gap-2">
+                <button onclick="toggleModal('khqrModal', true)" class="inline-flex items-center gap-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emeraldAccent border border-emerald-500/30 px-3 py-1.5 rounded-full text-xs font-semibold transition">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <span>Donate</span>
+                </button>
+                <button onclick="toggleTheme()" aria-label="Toggle Theme" class="w-8 h-8 rounded-full bg-slate-200/80 dark:bg-surface hover:bg-slate-300 dark:hover:bg-slate-800 border border-slate-300 dark:border-borderSubtle flex items-center justify-center text-slate-700 dark:text-slate-300 transition">
+                    <i id="themeIcon" class="fa-solid fa-moon text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN COMPACT CONTAINER (max-w-[960px]) -->
+    <main class="flex-grow max-w-[960px] w-full mx-auto px-4 py-6 space-y-8">
+
+        <!-- HERO PROFILE CARD -->
+        <section id="profile" class="bg-white dark:bg-surface border border-slate-200 dark:border-borderSubtle rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                
+                <!-- Left: Portrait Image -->
+                <div class="shrink-0">
+                    <img src="Minh.jpg" alt="SIET SIMINH" class="w-36 h-40 sm:w-40 sm:h-44 rounded-xl object-cover border border-slate-200 dark:border-slate-700/80 shadow" onerror="this.src='https://placehold.co/320x360/131926/4f46e5?text=SIET+SIMINH'">
+                </div>
+
+                <!-- Right: Name, Metadata Grid & Action Buttons -->
+                <div class="flex-1 w-full space-y-4">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">SIET SIMINH</h1>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25">
+                            <i class="fa-solid fa-graduation-cap text-[11px]"></i> និស្សិតព័ត៌មានវិទ្យា
+                        </span>
+                    </div>
+
+                    <!-- Two-Column Metadata Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-6 text-xs sm:text-[13px] pt-1">
+                        <!-- Left Column -->
+                        <div class="space-y-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-building-columns w-4 text-center text-indigo-500 dark:text-indigo-400"></i>
+                                <span class="text-slate-500 dark:text-slate-400">សាកលវិទ្យាល័យ:</span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-100">បៀលប្រាយ</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-id-card w-4 text-center text-indigo-500 dark:text-indigo-400"></i>
+                                <span class="text-slate-500 dark:text-slate-400">ឈ្មោះ:</span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-100">សៀត ស៊ីមិញ</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-laptop-code w-4 text-center text-indigo-500 dark:text-indigo-400"></i>
+                                <span class="text-slate-500 dark:text-slate-400">ឯកទេស:</span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-100">បច្ចេកវិទ្យាព័ត៌មាន (IT)</span>
+                            </div>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="space-y-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-user-graduate w-4 text-center text-indigo-500 dark:text-indigo-400"></i>
+                                <span class="text-slate-500 dark:text-slate-400">កម្រិតសិក្សា:</span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-100">បរិញ្ញាបត្រ</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-mars w-4 text-center text-indigo-500 dark:text-indigo-400"></i>
+                                <span class="text-slate-500 dark:text-slate-400">ភេទ:</span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-100">ប្រុស</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-graduation-cap w-4 text-center text-indigo-500 dark:text-indigo-400"></i>
+                                <span class="text-slate-500 dark:text-slate-400">មហាវិទ្យាល័យ:</span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-100">វិទ្យាសាស្ត្រ និង បច្ចេកវិទ្យា</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action / Social Buttons Row -->
+                    <div id="contact" class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-2">
+                        <a href="tel:+85566666374" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-[#1a2234] dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-borderSubtle transition">
+                            <i class="fa-solid fa-phone text-indigo-400"></i> Phone
+                        </a>
+                        <a href="mailto:sietsiminh076@example.com" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-[#1a2234] dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-borderSubtle transition">
+                            <i class="fa-solid fa-envelope text-indigo-400"></i> Email
+                        </a>
+                        <a href="https://t.me/syyminh" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-[#1a2234] dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-borderSubtle transition">
+                            <i class="fa-brands fa-telegram text-sky-400"></i> Telegram
+                        </a>
+                        <a href="https://facebook.com/Minhsingular" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-[#1a2234] dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-borderSubtle transition">
+                            <i class="fa-brands fa-facebook text-blue-500"></i> Facebook
+                        </a>
+                        <a href="https://tiktok.com/@minh_yama" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-[#1a2234] dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-borderSubtle transition">
+                            <i class="fa-brands fa-tiktok text-slate-800 dark:text-white"></i> Tik Tok
+                        </a>
+                        <button onclick="toggleModal('khqrModal', true)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emeraldAccent hover:bg-emerald-600 text-white shadow-sm transition">
+                            <i class="fa-solid fa-qrcode"></i> Scan KHQR
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FILTERABLE SHOWCASE SECTION -->
+        <section class="space-y-6">
+            <!-- Header Bar + Filter Pills -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                    <i class="fa-solid fa-layer-group text-indigoAccent"></i>
+                    <span>ស្នាដៃ និង មេរៀនរបស់ខ្ញុំ</span>
+                </h2>
+
+                <div class="inline-flex items-center p-1 rounded-xl bg-white dark:bg-surface border border-slate-200 dark:border-borderSubtle self-start">
+                    <button onclick="filterItems('all')" id="btn-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigoAccent text-white transition">
+                        ទាំងអស់ (All)
+                    </button>
+                    <button onclick="filterItems('projects')" id="btn-projects" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+                        <i class="fa-solid fa-briefcase mr-1"></i>ស្នាដៃ (Projects)
+                    </button>
+                    <button onclick="filterItems('lessons')" id="btn-lessons" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+                        <i class="fa-solid fa-book-open mr-1"></i>មេរៀន (Lessons)
+                    </button>
+                </div>
+            </div>
+
+            <!-- MY PROJECTS -->
+            <div id="projects" class="space-y-3">
+                <div class="flex items-center gap-2.5 pl-3 border-l-4 border-indigoAccent">
+                    <i class="fa-solid fa-laptop-code text-indigo-500 dark:text-indigo-400 text-sm"></i>
+                    <h3 class="text-sm sm:text-base font-bold text-indigo-600 dark:text-indigo-400">ស្នាដៃរបស់ខ្ញុំ (My Projects)</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    
+                    <!-- Project 1 -->
+                    <a href="frontend2/index1.html" class="group bg-white dark:bg-surface hover:bg-slate-50 dark:hover:bg-[#182032] border border-slate-200 dark:border-borderSubtle hover:border-indigo-500/50 rounded-xl p-4 flex items-center justify-between gap-4 cursor-pointer transition">
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5 mb-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> ស្នាដៃ / PROJECT
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-500 dark:group-hover:text-indigo-400 truncate transition">១. រចនាសម្ព័ន្ធមូលដ្ឋានរបស់ HTML</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">Basic HTML Document Structure</p>
+                        </div>
+                        <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#1c2538] group-hover:bg-indigoAccent text-slate-500 dark:text-slate-400 group-hover:text-white flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </span>
+                    </a>
+
+                    <!-- Project 2 -->
+                    <a href="frontend3/index.html" class="group bg-white dark:bg-surface hover:bg-slate-50 dark:hover:bg-[#182032] border border-slate-200 dark:border-borderSubtle hover:border-indigo-500/50 rounded-xl p-4 flex items-center justify-between gap-4 cursor-pointer transition">
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5 mb-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> ស្នាដៃ / PROJECT
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-500 dark:group-hover:text-indigo-400 truncate transition">២. អត្ថបទ ចំណងជើង និងតំណភ្ជាប់ក្នុង HTML</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">HTML Text, Headings and Links</p>
+                        </div>
+                        <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#1c2538] group-hover:bg-indigoAccent text-slate-500 dark:text-slate-400 group-hover:text-white flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </span>
+                    </a>
+
+                    <!-- Project 3 -->
+                    <a href="frontend4/index.html" class="group bg-white dark:bg-surface hover:bg-slate-50 dark:hover:bg-[#182032] border border-slate-200 dark:border-borderSubtle hover:border-indigo-500/50 rounded-xl p-4 flex items-center justify-between gap-4 cursor-pointer transition">
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5 mb-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> ស្នាដៃ / PROJECT
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-500 dark:group-hover:text-indigo-400 truncate transition">៣. រូបថត អូឌីយ៉ូ និងវីដេអូក្នុង HTML</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">Image, AUdio & Video in HTML</p>
+                        </div>
+                        <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#1c2538] group-hover:bg-indigoAccent text-slate-500 dark:text-slate-400 group-hover:text-white flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </span>
+                    </a>
+
+                    <!-- Project 4 -->
+                    <a href="frontend5/index.html" class="group bg-white dark:bg-surface hover:bg-slate-50 dark:hover:bg-[#182032] border border-slate-200 dark:border-borderSubtle hover:border-indigo-500/50 rounded-xl p-4 flex items-center justify-between gap-4 cursor-pointer transition">
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5 mb-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> ស្នាដៃ / PROJECT
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-500 dark:group-hover:text-indigo-400 truncate transition">៤. តារាង​ និងកាលវិភាគ</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">HTML Tables & Schedule</p>
+                        </div>
+                        <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#1c2538] group-hover:bg-indigoAccent text-slate-500 dark:text-slate-400 group-hover:text-white flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </span>
+                    </a>
+
+                    <!-- Project 5 -->
+                    <a href="frontend6/index.html" class="group bg-white dark:bg-surface hover:bg-slate-50 dark:hover:bg-[#182032] border border-slate-200 dark:border-borderSubtle hover:border-indigo-500/50 rounded-xl p-4 flex items-center justify-between gap-4 cursor-pointer transition">
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5 mb-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> ស្នាដៃ / PROJECT
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-500 dark:group-hover:text-indigo-400 truncate transition">៥. បង្កើតរូបភាពដែលអាចចុចបាន</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">HTML Image Map</p>
+                        </div>
+                        <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#1c2538] group-hover:bg-indigoAccent text-slate-500 dark:text-slate-400 group-hover:text-white flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </span>
+                    </a>
+
+                    <!-- Project 6 -->
+                    <a href="frontend7/index.html" class="group bg-white dark:bg-surface hover:bg-slate-50 dark:hover:bg-[#182032] border border-slate-200 dark:border-borderSubtle hover:border-indigo-500/50 rounded-xl p-4 flex items-center justify-between gap-4 cursor-pointer transition">
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5 mb-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> ស្នាដៃ / PROJECT
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-500 dark:group-hover:text-indigo-400 truncate transition">៦. រៀបចំជាបញ្ជីក្នុង HTML</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">HTML Lists</p>
+                        </div>
+                        <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#1c2538] group-hover:bg-indigoAccent text-slate-500 dark:text-slate-400 group-hover:text-white flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </span>
+                    </a>
+
+                    <!-- Project 7 -->
+                    <a href="frontend8/index.html" class="group bg-white dark:bg-surface hover:bg-slate-50 dark:hover:bg-[#182032] border border-slate-200 dark:border-borderSubtle hover:border-indigo-500/50 rounded-xl p-4 flex items-center justify-between gap-4 cursor-pointer transition">
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5 mb-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> ស្នាដៃ / PROJECT
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-500 dark:group-hover:text-indigo-400 truncate transition">៧. បង្កើត FORM ប្រមូលព័ត៌មាន</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">HTML Form</p>
+                        </div>
+                        <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#1c2538] group-hover:bg-indigoAccent text-slate-500 dark:text-slate-400 group-hover:text-white flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </span>
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- MY LESSONS -->
+            <div id="lessons" class="space-y-3 pt-2">
+                <div class="flex items-center gap-2.5 pl-3 border-l-4 border-emeraldAccent">
+                    <i class="fa-solid fa-book-open text-emerald-600 dark:text-emeraldAccent text-sm"></i>
+                    <h3 class="text-sm sm:text-base font-bold text-emerald-600 dark:text-emeraldAccent">មេរៀនរបស់ខ្ញុំ (My Lessons & Study Notes)</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+
+                    <!-- Lesson 1 -->
+                    <a href="2_រចនាសម្ព័ន្ធមូលដ្ឋានរបស់_HTML_docx.pdf" class="group bg-white dark:bg-surface hover:bg-slate-50 dark:hover:bg-[#182032] border border-slate-200 dark:border-borderSubtle hover:border-emerald-500/50 rounded-xl p-4 flex items-center justify-between gap-4 cursor-pointer transition">
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-semibold text-emerald-600 dark:text-emeraldAccent flex items-center gap-1.5 mb-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent"></span> មេរៀន / LESSON
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emeraldAccent truncate transition">មេរៀនទី១៖ រចនាសម្ព័ន្ធមូលដ្ឋានរបស់ HTML</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">Basic HTML Document Structure</p>
+                        </div>
+                        <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#1c2538] group-hover:bg-emeraldAccent text-slate-500 dark:text-slate-400 group-hover:text-white flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </span>
+                    </a>
+
+                    <!-- Lesson 2 -->
+                    <a href="3_អត្ថបទ_ចំណងជើង_និងតំណភ្ជាប់ក្នុង_HTML_docx.pdf" class="group bg-white dark:bg-surface hover:bg-slate-50 dark:hover:bg-[#182032] border border-slate-200 dark:border-borderSubtle hover:border-emerald-500/50 rounded-xl p-4 flex items-center justify-between gap-4 cursor-pointer transition">
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-semibold text-emerald-600 dark:text-emeraldAccent flex items-center gap-1.5 mb-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent"></span> មេរៀន / LESSON
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emeraldAccent truncate transition">មេរៀនទី២៖ អត្ថបទ ចំណងជើង និងតំណភ្ជាប់ក្នុង HTML</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">HTML Text, Headings and Links</p>
+                        </div>
+                        <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#1c2538] group-hover:bg-emeraldAccent text-slate-500 dark:text-slate-400 group-hover:text-white flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </span>
+                    </a>
+
+                    <!-- Lesson 3 -->
+                    <a href="4. Images, Audio and Video in HTML.docx.pdf" class="group bg-white dark:bg-surface hover:bg-slate-50 dark:hover:bg-[#182032] border border-slate-200 dark:border-borderSubtle hover:border-emerald-500/50 rounded-xl p-4 flex items-center justify-between gap-4 cursor-pointer transition">
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-semibold text-emerald-600 dark:text-emeraldAccent flex items-center gap-1.5 mb-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent"></span> មេរៀន / LESSON
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emeraldAccent truncate transition">មេរៀនទី៣៖​ Multimedia (Insert Image, Audio and Video) ក្នុង HTML</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">HTML Images, Lists and Multimedia</p>
+                        </div>
+                        <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#1c2538] group-hover:bg-emeraldAccent text-slate-500 dark:text-slate-400 group-hover:text-white flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </span>
+                    </a>
+
+                    <!-- Lesson 4 -->
+                    <a href="5. HTML Image Map.docx.pdf" class="group bg-white dark:bg-surface hover:bg-slate-50 dark:hover:bg-[#182032] border border-slate-200 dark:border-borderSubtle hover:border-emerald-500/50 rounded-xl p-4 flex items-center justify-between gap-4 cursor-pointer transition">
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-semibold text-emerald-600 dark:text-emeraldAccent flex items-center gap-1.5 mb-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent"></span> មេរៀន / LESSON
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emeraldAccent truncate transition">មេរៀនទី៤៖ HTML Image Map</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">បង្កើតរូបភាពផែនទីដែលអាចចុចបាន</p>
+                        </div>
+                        <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#1c2538] group-hover:bg-emeraldAccent text-slate-500 dark:text-slate-400 group-hover:text-white flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </span>
+                    </a>
+
+                    <!-- Lesson 5 -->
+                    <a href="7. HTML Lists.docx.pdf" class="group bg-white dark:bg-surface hover:bg-slate-50 dark:hover:bg-[#182032] border border-slate-200 dark:border-borderSubtle hover:border-emerald-500/50 rounded-xl p-4 flex items-center justify-between gap-4 cursor-pointer transition">
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-semibold text-emerald-600 dark:text-emeraldAccent flex items-center gap-1.5 mb-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent"></span> មេរៀន / LESSON
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emeraldAccent truncate transition">មេរៀនទី៥៖ HTML Lists</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">Creating and Using Lists in HTML</p>
+                        </div>
+                        <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#1c2538] group-hover:bg-emeraldAccent text-slate-500 dark:text-slate-400 group-hover:text-white flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </span>
+                    </a>
+
+                    <!-- Lesson 7 -->
+                    <a href="8. HTML Forms.pdf" class="group bg-white dark:bg-surface hover:bg-slate-50 dark:hover:bg-[#182032] border border-slate-200 dark:border-borderSubtle hover:border-emerald-500/50 rounded-xl p-4 flex items-center justify-between gap-4 cursor-pointer transition">
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-semibold text-emerald-600 dark:text-emeraldAccent flex items-center gap-1.5 mb-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent"></span> មេរៀន / LESSON
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emeraldAccent truncate transition">មេរៀនទី៦៖ HTML Form</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 truncate">ការបង្កើត Form សម្រាប់ប្រមូលព័ត៌មានពីអ្នកប្រើប្រាស់ (User Input Forms) </p>
+                        </div>
+                        <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-[#1c2538] group-hover:bg-emeraldAccent text-slate-500 dark:text-slate-400 group-hover:text-white flex items-center justify-center shrink-0 transition">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </span>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- COMPACT FOOTER -->
+    <footer class="border-t border-slate-200 dark:border-borderSubtle py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+        &copy; 2026 SIET SIMINH. រក្សាសិទ្ធិគ្រប់យ៉ាង 
+    </footer>
+
+    <!-- LIGHTWEIGHT ITEM PREVIEW MODAL -->
+    <div id="previewModal" onclick="if(event.target===this) toggleModal('previewModal', false)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-xs p-4">
+        <div class="bg-white dark:bg-surface border border-slate-200 dark:border-borderSubtle rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <span id="previewBadge" class="text-[11px] font-bold uppercase tracking-wider text-indigoAccent">PROJECT</span>
+                    <h3 id="previewTitle" class="text-base font-bold text-slate-900 dark:text-white mt-0.5">Title</h3>
+                </div>
+                <button onclick="toggleModal('previewModal', false)" class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+            <div class="text-xs space-y-2.5">
+                <div class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-navy/70 border border-slate-200 dark:border-borderSubtle font-medium text-indigo-600 dark:text-indigo-300" id="previewTech"></div>
+                <p id="previewDesc" class="text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+            </div>
+            <div class="flex justify-end pt-1">
+                <button onclick="toggleModal('previewModal', false)" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-indigoAccent hover:bg-indigo-600 text-white transition">បិទ / Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTWEIGHT KHQR MODAL -->
+    <div id="khqrModal" onclick="if(event.target===this) toggleModal('khqrModal', false)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-xs p-4">
+        <div class="bg-white dark:bg-surface border border-slate-200 dark:border-borderSubtle rounded-2xl max-w-md w-full p-5 shadow-xl text-center space-y-4">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-emerald-600 dark:text-emeraldAccent flex items-center gap-1.5">
+                    <i class="fa-solid fa-qrcode"></i> Scan KHQR
+                </span>
+                <button onclick="toggleModal('khqrModal', false)" class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+            <div class="bg-white p-3 rounded-xl inline-block border border-slate-200">
+                <img src="QR.jpg" alt="KHQR" class="w-full max-w-full h-auto mx-auto rounded-2xl shadow-lg mb-4">
+            </div>
+            <div class="text-xs">
+                <div class="font-bold text-slate-900 dark:text-white">SIET SIMINH</div>
+                <div class="text-slate-500 dark:text-slate-400 mt-0.5">អរគុណសម្រាប់ការគាំទ្រ!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VANILLA JS -->
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            icon.className = isDark ? 'fa-solid fa-moon text-xs' : 'fa-solid fa-sun text-xs';
+        }
+
+        function filterItems(category) {
+            const projects = document.getElementById('projects');
+            const lessons = document.getElementById('lessons');
+            const btns = {
+                all: document.getElementById('btn-all'),
+                projects: document.getElementById('btn-projects'),
+                lessons: document.getElementById('btn-lessons')
+            };
+
+            Object.values(btns).forEach(btn => {
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+            });
+
+            if (category === 'all') {
+                projects.classList.remove('hidden');
+                lessons.classList.remove('hidden');
+                btns.all.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigoAccent text-white transition';
+            } else if (category === 'projects') {
+                projects.classList.remove('hidden');
+                lessons.classList.add('hidden');
+                btns.projects.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigoAccent text-white transition';
+            } else if (category === 'lessons') {
+                projects.classList.add('hidden');
+                lessons.classList.remove('hidden');
+                btns.lessons.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emeraldAccent text-white transition';
+            }
+        }
+
+        function toggleModal(id, show) {
+            const modal = document.getElementById(id);
+            modal.classList.toggle('hidden', !show);
+            modal.classList.toggle('flex', show);
+        }
+
+        function openPreview(type, title, tech, desc) {
+            const badge = document.getElementById('previewBadge');
+            badge.textContent = type === 'project' ? 'ស្នាដៃ / PROJECT' : 'មេរៀន / LESSON';
+            badge.className = type === 'project'
+                ? 'text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400'
+                : 'text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emeraldAccent';
+            document.getElementById('previewTitle').textContent = title;
+            document.getElementById('previewTech').textContent = tech;
+            document.getElementById('previewDesc').textContent = desc;
+            toggleModal('previewModal', true);
+        }
+    </script>
+</body>
+</html>
